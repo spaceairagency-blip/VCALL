@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secure Audio Call</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="app-title">
+        <div class="brand-mark" aria-hidden="true">
+          <i data-lucide="audio-lines"></i>
+        </div>
+        <div>
+          <p class="eyebrow">Private WebRTC voice rooms</p>
+          <h1 id="app-title">Secure Audio Call</h1>
+        </div>
+        <div class="status-pill" id="status-pill">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="status-text">Not connected</span>
+        </div>
+      </section>
+
+      <section class="notice secure-note" id="security-note">
+        <div>
+          <strong>No database setup</strong>
+          <p>
+            Supabase only relays encrypted realtime messages. The room key stays in the browser and is
+            used to protect call signaling before it leaves the device.
+          </p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <section class="panel profile-panel" aria-labelledby="profile-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="profile-title">Profile</h2>
+              <p>Choose the name other people see in the room.</p>
+            </div>
+            <i data-lucide="user-round" aria-hidden="true"></i>
+          </div>
+
+          <label>
+            <span>Your name</span>
+            <input id="display-name" name="displayName" type="text" maxlength="42" placeholder="Guest" />
+          </label>
+        </section>
+
+        <section class="panel call-panel" aria-labelledby="room-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="room-title">Room</h2>
+              <p>Create a room or join using an invite code and call key.</p>
+            </div>
+            <i data-lucide="key-round" aria-hidden="true"></i>
+          </div>
+
+          <div class="room-actions">
+            <button class="primary-button" id="create-room" type="button" disabled>
+              <i data-lucide="plus"></i>
+              <span>Create room</span>
+            </button>
+
+            <label class="join-code-label">
+              <span>Invite code</span>
+              <input id="join-code" type="text" placeholder="AB12-CD34-EF56" autocomplete="off" />
+            </label>
+
+            <label class="join-code-label">
+              <span>Call key</span>
+              <input id="room-secret" type="text" placeholder="Generated for new rooms" autocomplete="off" />
+            </label>
+
+            <button class="secondary-button" id="join-room" type="button" disabled>
+              <i data-lucide="log-in"></i>
+              <span>Join</span>
+            </button>
+          </div>
+
+          <div class="current-room" id="current-room" hidden>
+            <div>
+              <span>Share invite</span>
+              <strong id="room-code-text">--</strong>
+            </div>
+            <button class="icon-button" id="copy-room-code" type="button" aria-label="Copy invite code">
+              <i data-lucide="copy"></i>
+            </button>
+          </div>
+
+          <div class="call-controls">
+            <button class="control-button" id="start-audio" type="button" disabled>
+              <i data-lucide="mic"></i>
+              <span>Start audio</span>
+            </button>
+            <button class="control-button" id="mute-audio" type="button" disabled aria-pressed="false">
+              <i data-lucide="mic-off"></i>
+              <span>Mute</span>
+            </button>
+            <button class="danger-button" id="leave-room" type="button" disabled>
+              <i data-lucide="phone-off"></i>
+              <span>Leave</span>
+            </button>
+          </div>
+
+          <div class="meter-row">
+            <span>Microphone</span>
+            <div class="meter" aria-hidden="true"><span id="mic-meter"></span></div>
+          </div>
+
+          <div class="participants">
+            <h3>Participants</h3>
+            <ul id="participants-list"></ul>
+          </div>
+
+          <div id="remote-audio" class="remote-audio" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section class="activity-panel" aria-labelledby="activity-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="activity-title">Activity</h2>
+            <p>Call events appear here.</p>
+          </div>
+          <button class="icon-button" id="clear-log" type="button" aria-label="Clear activity">
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+        <ol id="activity-log"></ol>
+      </section>
+    </main>
+  </body>
+</html>
